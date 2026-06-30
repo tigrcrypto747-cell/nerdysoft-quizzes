@@ -1,0 +1,76 @@
+<div class="finish-container">
+  <div class="score-hero">
+    <mat-icon class="grade-icon" [style.color]="grade().color">{{ grade().icon }}</mat-icon>
+    <h1 class="mat-headline-large">{{ grade().label }}</h1>
+
+    <div class="score-ring">
+      <span class="score-value mat-display-small">{{ store.score() }}/{{ store.totalQuestions() }}</span>
+      <span class="score-label mat-label-medium">{{ percentage() }}% correct</span>
+    </div>
+
+    <mat-progress-bar
+      mode="determinate"
+      [value]="percentage()"
+      class="score-bar"
+    ></mat-progress-bar>
+
+    <div class="stats-grid">
+      <div class="stat-chip">
+        <mat-icon class="stat-icon">schedule</mat-icon>
+        <span class="stat-value mat-label-large">{{ formatMs(store.totalTimeMs()) }}</span>
+        <span class="stat-label mat-label-small">Total Time</span>
+      </div>
+      <div class="stat-chip">
+        <mat-icon class="stat-icon">bolt</mat-icon>
+        <span class="stat-value mat-label-large">{{ formatMs(store.fastestAnswerMs()) }}</span>
+        <span class="stat-label mat-label-small">Fastest Answer</span>
+      </div>
+      <div class="stat-chip">
+        <mat-icon class="stat-icon">timer</mat-icon>
+        <span class="stat-value mat-label-large">{{ formatMs(store.averageTimeMs()) }}</span>
+        <span class="stat-label mat-label-small">Avg per Question</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="action-row">
+    <button mat-stroked-button (click)="goHome()">
+      <mat-icon>home</mat-icon>
+      Back to Home
+    </button>
+    <button mat-raised-button color="primary" (click)="retry()">
+      <mat-icon>replay</mat-icon>
+      Try Again
+    </button>
+  </div>
+
+  <mat-divider class="divider"></mat-divider>
+
+  <h2 class="mat-headline-small review-title">Question Review</h2>
+
+  <div class="review-list">
+    @for (item of reviewItems(); track $index) {
+      <mat-card class="review-card" [class.correct]="item.isCorrect" [class.wrong]="!item.isCorrect">
+        <mat-card-content>
+          <div class="review-header">
+            <mat-icon [class.icon-correct]="item.isCorrect" [class.icon-wrong]="!item.isCorrect">
+              {{ item.isCorrect ? 'check_circle' : 'cancel' }}
+            </mat-icon>
+            <p class="mat-body-medium question-text">{{ item.question }}</p>
+          </div>
+
+          @if (!item.isCorrect) {
+            <div class="answer-row your-answer">
+              <span class="mat-label-small answer-label">Your answer:</span>
+              <span class="mat-body-small wrong-text">{{ item.selectedAnswer }}</span>
+            </div>
+          }
+          <div class="answer-row correct-answer">
+            <span class="mat-label-small answer-label">Correct answer:</span>
+            <span class="mat-body-small correct-text">{{ item.correctAnswer }}</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+</div>

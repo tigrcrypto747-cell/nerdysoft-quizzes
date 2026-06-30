@@ -1,0 +1,75 @@
+.home-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.home-header {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  h1 {
+    margin: 0 0 0.5rem;
+    color: var(--mat-sys-primary);
+  }
+
+  .subtitle {
+    margin: 0;
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.loading-state,
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem;
+}
+
+.lucky-bar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.quiz-card {
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+
+  &:hover,
+  &:focus {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+    outline: none;
+  }
+}
+
+.difficulty-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 0.5rem;
+}
+
+.chip-easy {
+  --mdc-chip-label-text-color: #2e7d32;
+  --mdc-chip-elevated-container-color: #e8f5e9;
+}
+
+.chip-medium {
+  --mdc-chip-label-text-color: #e65100;
+  --mdc-chip-elevated-container-color: #fff3e0;
+}
+
+.chip-hard {
+  --mdc-chip-label-text-color: #b71c1c;
+  --mdc-chip-elevated-container-color: #ffebee;
+}

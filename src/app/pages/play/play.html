@@ -1,0 +1,80 @@
+<div class="play-container">
+  @if (store.activeQuiz(); as quiz) {
+    <header class="play-header">
+      <div class="quiz-meta">
+        <span class="mat-label-large quiz-title">{{ quiz.title }}</span>
+        <span class="mat-body-small question-counter">
+          {{ store.currentQuestionIndex() + 1 }} / {{ store.totalQuestions() }}
+        </span>
+        <button
+          mat-button
+          color="warn"
+          class="cancel-btn"
+          (click)="cancelQuiz()"
+          aria-label="Cancel quiz and return to home"
+        >
+          <mat-icon>exit_to_app</mat-icon>
+          Cancel Quiz
+        </button>
+      </div>
+      <mat-progress-bar
+        mode="determinate"
+        [value]="store.progressPercent()"
+        class="progress"
+      ></mat-progress-bar>
+    </header>
+
+    @if (store.currentQuestion(); as question) {
+      <mat-card class="question-card">
+        <mat-card-header>
+          <mat-card-subtitle>{{ question.category }} · {{ question.difficulty }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="mat-headline-small question-text">{{ question.question }}</p>
+
+          <div class="options">
+            @for (option of question.options; track option) {
+              <button
+                class="option-btn"
+                [class]="optionClass(option)"
+                [disabled]="isAnswered()"
+                (click)="selectAnswer(option)"
+                mat-stroked-button
+              >
+                @if (isAnswered() && option === question.correctAnswer) {
+                  <mat-icon class="option-icon">check_circle</mat-icon>
+                } @else if (isAnswered() && option === selectedAnswer() && option !== question.correctAnswer) {
+                  <mat-icon class="option-icon">cancel</mat-icon>
+                }
+                {{ option }}
+              </button>
+            }
+          </div>
+
+          @if (isAnswered()) {
+            <div class="feedback" [class.feedback-correct]="isCorrect()" [class.feedback-wrong]="!isCorrect()">
+              @if (isCorrect()) {
+                <mat-icon>emoji_events</mat-icon>
+                <span>Correct!</span>
+              } @else {
+                <mat-icon>info_outline</mat-icon>
+                <span>Correct answer: <strong>{{ question.correctAnswer }}</strong></span>
+              }
+            </div>
+          }
+        </mat-card-content>
+        <mat-card-actions align="end">
+          <button
+            mat-raised-button
+            color="primary"
+            [disabled]="!isAnswered()"
+            (click)="next()"
+          >
+            {{ store.isLastQuestion() ? 'See Results' : 'Next Question' }}
+            <mat-icon>arrow_forward</mat-icon>
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    }
+  }
+</div>
